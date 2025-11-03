@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduConnect - Plataforma de Aulas Personalizadas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                <span class="logo-icon">📚</span>
+                <span class="logo-text">EduConnect</span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="nav-link active">Início</a></li>
+                <li><a href="#aulas" class="nav-link">Aulas</a></li>
+                <li><a href="#recursos" class="nav-link">Recursos</a></li>
+                <li><a href="#contato" class="nav-link">Contato</a></li>
+            </ul>
+            <div class="nav-auth" id="navAuth">
+                <button class="btn-login" id="btnLogin">Login</button>
+                <button class="btn-signup" id="btnSignup">Cadastro</button>
+            </div>
+            <div class="user-menu" id="userMenu" style="display: none;">
+                <button class="btn-profile" id="btnProfile">👤 Meu Perfil</button>
+                <button class="btn-logout" id="btnLogout">Sair</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Modal de Login -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Login</h2>
+            <form id="loginForm">
+                <input type="email" id="loginEmail" placeholder="Email" required>
+                <input type="password" id="loginPassword" placeholder="Senha" required>
+                <button type="submit" class="btn-primary">Entrar</button>
+            </form>
+            <p class="modal-footer">Não tem conta? <a href="#" id="switchToSignup">Cadastre-se aqui</a></p>
+        </div>
+    </div>
+
+    <!-- Modal de Cadastro -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Cadastro</h2>
+            <form id="signupForm">
+                <input type="text" id="signupName" placeholder="Nome Completo" required>
+                <input type="email" id="signupEmail" placeholder="Email" required>
+                <input type="password" id="signupPassword" placeholder="Senha" required>
+                <select id="signupRole" required>
+                    <option value="">Selecione seu tipo de usuário</option>
+                    <option value="estudante">Estudante</option>
+                    <option value="professor">Professor</option>
+                </select>
+                <button type="submit" class="btn-primary">Cadastrar</button>
+            </form>
+            <p class="modal-footer">Já tem conta? <a href="#" id="switchToLogin">Faça login aqui</a></p>
+        </div>
+    </div>
+
+    <!-- Seção Hero -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Aprenda com Professores Qualificados</h1>
+            <p>Aulas personalizadas para estudantes do ensino fundamental e médio</p>
+            <button class="btn-primary-large" id="btnGetStarted">Começar Agora</button>
+        </div>
+        <div class="hero-image">
+            <div class="hero-illustration">
+                <div class="book">📖</div>
+                <div class="pencil">✏️</div>
+                <div class="lightbulb">💡</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Aulas -->
+    <section id="aulas" class="aulas-section">
+        <div class="container">
+            <h2>Nossas Aulas Personalizadas</h2>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="todas">Todas</button>
+                <button class="filter-btn" data-filter="matematica">Matemática</button>
+                <button class="filter-btn" data-filter="portugues">Português</button>
+                <button class="filter-btn" data-filter="ciencias">Ciências</button>
+                <button class="filter-btn" data-filter="historia">História</button>
+            </div>
+            <div class="aulas-grid" id="aulasGrid">
+                <!-- Aulas serão carregadas aqui via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Recursos Digitais -->
+    <section id="recursos" class="recursos-section">
+        <div class="container">
+            <h2>Recursos Digitais</h2>
+            <div class="recursos-grid" id="recursosGrid">
+                <!-- Recursos serão carregados aqui via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Propostas de Valor -->
+    <section class="propostas-section">
+        <div class="container">
+            <h2>Por que escolher EduConnect?</h2>
+            <div class="propostas-grid">
+                <div class="proposta-card">
+                    <div class="proposta-icon">💰</div>
+                    <h3>Preço Justo</h3>
+                    <p>Diferentes planos de preço para se adequar ao seu orçamento</p>
+                </div>
+                <div class="proposta-card">
+                    <div class="proposta-icon">👨‍🏫</div>
+                    <h3>Professores Qualificados</h3>
+                    <p>Profissionais experientes e certificados</p>
+                </div>
+                <div class="proposta-card">
+                    <div class="proposta-icon">🏠</div>
+                    <h3>Aprenda em Casa</h3>
+                    <p>Aulas online com flexibilidade de horário</p>
+                </div>
+                <div class="proposta-card">
+                    <div class="proposta-icon">📱</div>
+                    <h3>Plataforma Moderna</h3>
+                    <p>Acesse via web ou aplicativo mobile</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Contato -->
+    <section id="contato" class="contato-section">
+        <div class="container">
+            <h2>Entre em Contato</h2>
+            <div class="contato-content">
+                <div class="contato-info">
+                    <div class="info-item">
+                        <span class="info-icon">📧</span>
+                        <div>
+                            <h4>Email</h4>
+                            <p>suporte@educonnect.com</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">💬</span>
+                        <div>
+                            <h4>Chat ao Vivo</h4>
+                            <p>Disponível via app ou plataforma web</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">📱</span>
+                        <div>
+                            <h4>Aplicativo Mobile</h4>
+                            <p>Suporte direto pelo app</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contato-form" id="contatoForm">
+                    <input type="text" placeholder="Seu Nome" required>
+                    <input type="email" placeholder="Seu Email" required>
+                    <textarea placeholder="Sua Mensagem" rows="5" required></textarea>
+                    <button type="submit" class="btn-primary">Enviar Mensagem</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal de Agendamento -->
+    <div id="agendamentoModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Agendar Aula</h2>
+            <form id="agendamentoForm">
+                <input type="hidden" id="aulaId">
+                <input type="text" id="aulaTitle" placeholder="Título da Aula" disabled>
+                <input type="date" id="dataAula" required>
+                <input type="time" id="horaAula" required>
+                <select id="planoAula" required>
+                    <option value="">Selecione um plano</option>
+                    <option value="basico">Plano Básico - R$ 50</option>
+                    <option value="premium">Plano Premium - R$ 100</option>
+                    <option value="vip">Plano VIP - R$ 150</option>
+                </select>
+                <button type="submit" class="btn-primary">Confirmar Agendamento</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Perfil do Usuário -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Meu Perfil</h2>
+            <div id="profileContent">
+                <!-- Conteúdo do perfil será carregado via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>EduConnect</h4>
+                    <p>Plataforma de aulas personalizadas para educação de qualidade</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Navegação</h4>
+                    <ul>
+                        <li><a href="#home">Início</a></li>
+                        <li><a href="#aulas">Aulas</a></li>
+                        <li><a href="#recursos">Recursos</a></li>
+                        <li><a href="#contato">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Suporte</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Termos de Serviço</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 EduConnect. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
